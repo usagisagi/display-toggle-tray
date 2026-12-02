@@ -9,8 +9,15 @@
     <AssemblyName>DisplayToggleTray</AssemblyName>
     <RootNamespace>DisplayToggleTray</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
     <!-- Allow building the Windows target from non-Windows hosts for CI checks. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The same icon is embedded so the tray can load it at runtime,
+         independent of how the exe was published. -->
+    <EmbeddedResource Include="app.ico" LogicalName="DisplayToggleTray.app.ico" />
+  </ItemGroup>
 
 </Project>

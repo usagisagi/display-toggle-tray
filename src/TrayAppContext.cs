@@ -9,20 +9,31 @@ namespace DisplayToggleTray;
 internal sealed class TrayAppContext : ApplicationContext
 {
     private readonly NotifyIcon _notifyIcon;
+    private readonly Icon _appIcon;
     private readonly ContextMenuStrip _menu = new();
 
     public TrayAppContext()
     {
         _menu.Opening += (_, _) => RebuildMenu();
 
+        _appIcon = LoadAppIcon();
         _notifyIcon = new NotifyIcon
         {
-            Icon = SystemIcons.Application,
+            Icon = _appIcon,
             Text = "DisplayToggleTray",
             Visible = true,
             ContextMenuStrip = _menu,
         };
         _notifyIcon.DoubleClick += (_, _) => RunSafe(DisplayConfig.EnableAll);
+    }
+
+    /// <summary>Loads the bunny-and-display icon embedded in the assembly.</summary>
+    private static Icon LoadAppIcon()
+    {
+        var assembly = typeof(TrayAppContext).Assembly;
+        using var stream = assembly.GetManifestResourceStream("DisplayToggleTray.app.ico");
+        if (stream != null) return new Icon(stream);
+        return Icon.ExtractAssociatedIcon(Application.ExecutablePath) ?? SystemIcons.Application;
     }
 
     private void RebuildMenu()
@@ -46,10 +57,13 @@ internal sealed class TrayAppContext : ApplicationContext
             _menu.Items.Add(new ToolStripMenuItem("No displays found") { Enabled = false });
         }
 
-        foreach (var target in targets)
+        // Sequential numbers follow the enumeration order of ListTargets(),
+        // which is stable per display: toggling a display off and on does
+        // not renumber the others.
+        for (int i = 0; i < targets.Count; i++)
         {
-            var captured = target;
-            var item = new ToolStripMenuItem(captured.FriendlyName)
+            var captured = targets[i];
+            var item = new ToolStripMenuItem($"{i + 1}. {captured.FriendlyName}")
             {
                 Checked = captured.IsActive,
                 CheckState = captured.IsActive ? CheckState.Checked : CheckState.Unchecked,
@@ -96,6 +110,7 @@ internal sealed class TrayAppContext : ApplicationContext
     {
         _notifyIcon.Visible = false;
         _notifyIcon.Dispose();
+        _appIcon.Dispose();
         _menu.Dispose();
         base.ExitThreadCore();
     }

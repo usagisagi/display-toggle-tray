@@ -1,8 +1,12 @@
 # DisplayToggleTray
 
+![Icon](icon.png)
+
 Windows の通知領域（タスクトレイ）に常駐し、右クリックメニューから
 拡張ディスプレイごとに有効 / 無効を切り替える小さなアプリです。
 管理者権限は不要です。
+メニューの各ディスプレイには連番（1. 2. 3. …）が付き、番号は
+ディスプレイごとに固定で、切り替えても他の番号は変わりません。
 
 A tiny Windows tray app to enable / disable individual extended displays
 from a right-click menu. No administrator rights required.
