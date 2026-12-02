@@ -211,7 +211,7 @@ internal static class DisplayConfig
     internal sealed class DisplayTarget
     {
         public required string Key { get; init; }          // adapter + target id
-        public required string FriendlyName { get; init; } // e.g. "EIZO EV2740S"
+        public required string FriendlyName { get; init; } // the monitor's EDID friendly name
         public required bool IsActive { get; init; }
         internal Luid AdapterId { get; init; }
         internal uint TargetId { get; init; }
