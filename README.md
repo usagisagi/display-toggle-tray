@@ -23,6 +23,15 @@ from a right-click menu. No administrator rights required.
 
 最後に残る 1 台だけは無効化できません（画面が全部消える事故を防ぐため）。
 
+## SmartScreen の警告について
+
+このアプリはコード署名をしていないため、ダウンロードした exe を
+最初に起動するときに「Windows によって PC が保護されました」
+（Microsoft Defender SmartScreen）が表示されることがあります。
+その場合は「詳細情報」→「実行」を選んでください。
+プロパティの「許可する」にチェックを入れるか、PowerShell で
+`Unblock-File` を実行しても警告を外せます（版ごとに 1 回だけ必要です）。
+
 ## ビルド
 
 要 .NET 8 SDK（Windows）。
